@@ -19,21 +19,29 @@
 
     /* Верхняя панель навигации */
     .board-nav {
-      font-size: 9pt;
-      padding: 4px 0;
+      font-size: 9.5pt;
+      padding: 6px 4px;
       border-bottom: 1px solid #B7C5D9;
       color: #89A;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 8px;
     }
     .board-nav a { color: #34345C; margin: 0 4px; font-weight: bold; }
     .board-nav a.active { color: #AF0A0F; text-decoration: underline; }
 
+    .author-tag {
+      color: #117743;
+      font-weight: bold;
+      font-size: 9.5pt;
+    }
+
     /* Шапка сайта */
     .header {
       text-align: center;
-      margin: 15px 0;
+      margin: 15px 0 10px 0;
     }
     .site-title {
       font-family: Tahoma, sans-serif;
@@ -49,17 +57,60 @@
       margin-top: 2px;
     }
 
-    /* Информационный блок */
-    .announce-box {
-      max-width: 600px;
-      margin: 10px auto 20px auto;
+    /* Кнопка открытия формы загрузки */
+    .upload-bar {
+      text-align: center;
+      margin: 12px 0 18px 0;
+    }
+    .upload-toggle-btn {
+      background: #D6DAF0;
+      border: 1px solid #8899AA;
+      color: #0F0C5D;
+      font-weight: bold;
+      padding: 6px 16px;
+      cursor: pointer;
+      font-size: 10pt;
+    }
+    .upload-toggle-btn:hover {
+      background: #C5CCE8;
+      color: #AF0A0F;
+    }
+
+    /* Форма загрузки файла (в стиле постинга 4chan) */
+    .upload-form {
+      display: none;
+      max-width: 460px;
+      margin: 0 auto 20px auto;
       background: #D6DAF0;
       border: 1px solid #B7C5D9;
-      padding: 8px 12px;
-      text-align: center;
-      font-size: 9pt;
+      padding: 12px;
     }
-    .announce-box b { color: #AF0A0F; }
+    .upload-form table { width: 100%; border-collapse: collapse; }
+    .upload-form td { padding: 4px; font-size: 9.5pt; }
+    .upload-form td.label {
+      background: #98E;
+      color: #000;
+      font-weight: bold;
+      border: 1px solid #778;
+      width: 110px;
+    }
+    .upload-form input[type="text"],
+    .upload-form select,
+    .upload-form textarea {
+      width: 100%;
+      padding: 4px;
+      border: 1px solid #AAA;
+      font-family: inherit;
+      font-size: 9.5pt;
+    }
+    .submit-btn {
+      background: #AF0A0F;
+      color: #FFF;
+      border: none;
+      padding: 6px 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
     hr {
       border: none;
@@ -92,9 +143,7 @@
       font-size: 11pt;
       text-align: center;
     }
-    .post-header {
-      margin-bottom: 6px;
-    }
+    .post-header { margin-bottom: 6px; }
     .subject {
       color: #0F0C5D;
       font-weight: bold;
@@ -117,9 +166,7 @@
       line-height: 1.4;
       max-width: 750px;
     }
-    .greentext {
-      color: #789922;
-    }
+    .greentext { color: #789922; }
 
     /* Пост-ответ с кнопкой скачивания */
     .reply-box {
@@ -149,99 +196,111 @@
       color: #666;
       margin-top: 30px;
     }
-
-    /* Тема Yotsuba Classic */
-    body.yotsuba-classic { background-color: #FFFFEE; }
-    body.yotsuba-classic .reply-box,
-    body.yotsuba-classic .announce-box { background-color: #F0E0D6; border-color: #D9BFB7; }
-    body.yotsuba-classic hr { border-color: #D9BFB7; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
 
-  <!-- Навигация только по разделам Игры и Музыка -->
+  <!-- Верхняя панель: слева разделы, справа автор -->
   <div class="board-nav">
     <div>
       [ <a id="nav-all" class="active" onclick="filterBoard('all')">все</a> /
         <a id="nav-games" onclick="filterBoard('games')">игры</a> /
         <a id="nav-music" onclick="filterBoard('music')">музыка</a> ]
     </div>
-    <div>
-      [ <a onclick="document.body.classList.remove('yotsuba-classic')">Yotsuba B</a> |
-        <a onclick="document.body.classList.add('yotsuba-classic')">Yotsuba Classic</a> ]
+    <div class="author-tag">
+      Автор: Савва
     </div>
   </div>
 
   <!-- Шапка -->
   <div class="header">
     <h1 class="site-title">DCIsites</h1>
-    <div class="site-subtitle">/archive/ — Анонимный архив игр и музыки</div>
+    <div class="site-subtitle">/архив/ — Архив игр и музыки без рекламы</div>
   </div>
 
-  <div class="announce-box">
-    <b>Добро пожаловать на DCIsites!</b><br>
-    Без рекламы, регистрации и онлайна — только прямые ссылки на скачивание.
+  <!-- Кнопка загрузки -->
+  <div class="upload-bar">
+    <button class="upload-toggle-btn" onclick="toggleUpload()">[ + Загрузить файл ]</button>
   </div>
 
-  <!-- РАЗДЕЛ: ИГРЫ -->
-  <div class="item-block" data-cat="games">
-    <hr>
-    <div class="thread">
-      <div class="file-info">Файл: <a href="ССЫЛКА_НА_ИГРУ" target="_blank">super_mario_bros.zip</a> (40 КБ)</div>
-      <div class="file-thumb">GAME<br>ROM</div>
-      <div class="post-header">
-        <span class="subject">Super Mario Bros (NES)</span>
-        <span class="poster-name">Anonymous</span>
-        <span class="post-date">28/11/26(Сбт)18:40:00</span>
-        <span class="post-num">No.1001</span>
-      </div>
-      <div class="post-body">
-        <span class="greentext">&gt;Категория: Игры</span><br>
-        <span class="greentext">&gt;Год выхода: 1985</span><br>
-        Классический платформер. Оригинальный образ без изменений.
-      </div>
-      <div class="reply-box">
-        <span class="poster-name">Anonymous</span> <span class="post-num">No.1002</span><br>
-        &gt;&gt;1001 Скачать файл:
-        [<a class="dl-btn" href="ССЫЛКА_НА_ИГРУ" target="_blank">Скачать игру (40 КБ)</a>]
+  <!-- Форма добавления файла -->
+  <div class="upload-form" id="uploadForm">
+    <table>
+      <tr>
+        <td class="label">Название</td>
+        <td><input type="text" id="upTitle" placeholder="Например: Doom (1993) или Трек"></td>
+      </tr>
+      <tr>
+        <td class="label">Раздел</td>
+        <td>
+          <select id="upCat">
+            <option value="games">Игры</option>
+            <option value="music">Музыка</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Описание</td>
+        <td><textarea id="upDesc" rows="2" placeholder="Краткое описание файла..."></textarea></td>
+      </tr>
+      <tr>
+        <td class="label">Файл</td>
+        <td><input type="file" id="upFile"></td>
+      </tr>
+      <tr>
+        <td class="label">Или ссылка</td>
+        <td><input type="text" id="upLink" placeholder="Если файл на Google Диске (необязательно)"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td><button class="submit-btn" onclick="addNewPost()">Опубликовать</button></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Список постов -->
+  <div id="feed">
+
+    <!-- Пример 1: Игра -->
+    <div class="item-block" data-cat="games">
+      <hr>
+      <div class="thread">
+        <div class="file-info">Файл: <a href="#" onclick="alert('Нажмите [+ Загрузить файл] сверху, чтобы добавить свой реальный файл!'); return false;">example_game.zip</a> (40 КБ)</div>
+        <div class="file-thumb">ИГРА<br>ROM</div>
+        <div class="post-header">
+          <span class="subject">Пример игры (демо-запись)</span>
+          <span class="poster-name">Савва</span>
+          <span class="post-date">28/11/26</span>
+          <span class="post-num">№1001</span>
+        </div>
+        <div class="post-body">
+          <span class="greentext">&gt;Категория: Игры</span><br>
+          Нажмите кнопку «+ Загрузить файл» вверху страницы, чтобы выбрать игру или музыку со своего устройства.
+        </div>
+        <div class="reply-box">
+          <span class="poster-name">Савва</span> <span class="post-num">№1002</span><br>
+          &gt;&gt;1001 [<a class="dl-btn" href="#" onclick="toggleUpload(); return false;">Загрузить свой файл</a>]
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- РАЗДЕЛ: МУЗЫКА -->
-  <div class="item-block" data-cat="music">
-    <hr>
-    <div class="thread">
-      <div class="file-info">Файл: <a href="ССЫЛКА_НА_МУЗЫКУ" target="_blank">retro_ost_mix.mp3</a> (8.4 МБ)</div>
-      <div class="file-thumb">MUSIC<br>MP3</div>
-      <div class="post-header">
-        <span class="subject">8-Bit Retro Chiptune Collection</span>
-        <span class="poster-name">Anonymous</span>
-        <span class="post-date">28/11/26(Сбт)18:45:00</span>
-        <span class="post-num">No.1003</span>
-      </div>
-      <div class="post-body">
-        <span class="greentext">&gt;Категория: Музыка</span><br>
-        <span class="greentext">&gt;Формат: MP3 (320 kbps)</span><br>
-        Сборник ретро-мелодий. Можно прослушать прямо здесь или скачать.
-      </div>
-      <div class="reply-box">
-        <span class="poster-name">Anonymous</span> <span class="post-num">No.1004</span><br>
-        &gt;&gt;1003 Плеер и скачивание:
-        <audio controls src="ПРЯМАЯ_ССЫЛКА_НА_MP3"></audio>
-        [<a class="dl-btn" href="ССЫЛКА_НА_МУЗЫКУ" target="_blank">Скачать музыку</a>]
-      </div>
-    </div>
   </div>
 
   <hr>
 
   <div class="footer">
-    DCIsites — Файловый архив без рекламы.
+    DCIsites — Автор: Савва. Без рекламы и регистрации.
   </div>
 
   <script>
+    let postCounter = 1003;
+
+    function toggleUpload() {
+      const form = document.getElementById('uploadForm');
+      form.style.display = (form.style.display === 'block') ? 'none' : 'block';
+    }
+
     function filterBoard(cat) {
       document.querySelectorAll('.board-nav a').forEach(a => a.classList.remove('active'));
       document.getElementById('nav-' + cat).classList.add('active');
@@ -253,7 +312,45 @@
         }
       });
     }
-  </script>
 
-</body>
-</html>
+    function addNewPost() {
+      const title = document.getElementById('upTitle').value.trim() || 'Без названия';
+      const cat = document.getElementById('upCat').value;
+      const desc = document.getElementById('upDesc').value.trim() || 'Файл добавлен пользователем.';
+      const fileInput = document.getElementById('upFile');
+      const linkInput = document.getElementById('upLink').value.trim();
+
+      let fileUrl = linkInput;
+      let fileName = 'внешняя_ссылка';
+      let fileSize = '';
+      let isAudio = false;
+
+      if (fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        fileUrl = URL.createObjectURL(file);
+        fileName = file.name;
+        fileSize = ' (' + (file.size / 1024 / 1024).toFixed(2) + ' МБ)';
+        if (file.type.startsWith('audio/') || fileName.endsWith('.mp3') || fileName.endsWith('.ogg')) {
+          isAudio = true;
+        }
+      } else if (!linkInput) {
+        alert('Выберите файл с устройства или вставьте ссылку!');
+        return;
+      }
+
+      const catLabel = cat === 'games' ? 'Игры' : 'Музыка';
+      const thumbText = cat === 'games' ? 'ИГРА<br>FILE' : 'МУЗЫКА<br>AUDIO';
+      const num1 = postCounter++;
+      const num2 = postCounter++;
+      const now = new Date().toLocaleDateString('ru-RU');
+
+      const audioHtml = isAudio ? `<audio controls src="${fileUrl}"></audio>` : '';
+
+      const postHtml = `
+        <div class="item-block" data-cat="${cat}">
+          <hr>
+          <div class="thread">
+            <div class="file-info">Файл: <a href="${fileUrl}" download="${fileName}" target="_blank">${fileName}</a>${fileSize}</div>
+            <div class="file-thumb">${thumbText}</div>
+            <div class="post-header">
+              <span class="subject">${title}</span>
