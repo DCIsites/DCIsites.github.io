@@ -34,20 +34,16 @@
 <body>
 
 <script>
-  // =========================================================================
-  // СПИСОК ФАЙЛОВ НА САЙТЕ
-  // =========================================================================
   const МОИ_ФАЙЛЫ = [
 
     {
-      название: "Eminem-Lose-Yourself-_3_.mp3",
+      название: "Eminem — Lose Yourself",
       раздел: "музыка",
       описание: "Классический трек в формате MP3.",
-      файл: "ID3"
+      файл: "Eminem-Lose-Yourself-_3_.mp3"
     }
 
   ];
-  // =========================================================================
 </script>
 
   <div class="board-nav">
@@ -77,8 +73,7 @@
       const catCode = isMusic ? 'music' : 'games';
       const thumb = isMusic ? 'МУЗЫКА<br>MP3' : 'ИГРА<br>ROM';
       const catName = isMusic ? 'Музыка' : 'Игры';
-      const audioId = 'audio-' + index;
-      const player = isMusic ? `<audio id="${audioId}" controls preload="none"></audio>` : '';
+      const player = isMusic ? `<audio controls preload="metadata" src="${item.файл}"></audio>` : '';
       const n1 = num++;
       const n2 = num++;
 
@@ -103,18 +98,6 @@
           </div>
         </div>
       `;
-
-      if (isMusic) {
-        fetch(item.файл)
-          .then(res => res.blob())
-          .then(blob => {
-            const mp3Blob = new Blob([blob], { type: 'audio/mpeg' });
-            document.getElementById(audioId).src = URL.createObjectURL(mp3Blob);
-          })
-          .catch(() => {
-            document.getElementById(audioId).src = item.файл;
-          });
-      }
     });
 
     function filterBoard(cat) {
