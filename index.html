@@ -6,223 +6,109 @@
   <title>DCIsites — Игры и Музыка</title>
   <style>
     * { box-sizing: border-box; }
-    body {
-      background-color: #EEF2FF;
-      color: #000000;
-      font-family: arial, helvetica, sans-serif;
-      font-size: 10pt;
-      margin: 0;
-      padding: 0 8px 30px 8px;
-    }
+    body { background-color: #EEF2FF; color: #000; font-family: arial, helvetica, sans-serif; font-size: 10pt; margin: 0; padding: 0 8px 30px 8px; }
     a { color: #34345C; text-decoration: none; cursor: pointer; }
     a:hover { color: #DD0000; text-decoration: underline; }
-
-    /* Верхняя панель навигации */
-    .board-nav {
-      font-size: 9.5pt;
-      padding: 6px 4px;
-      border-bottom: 1px solid #B7C5D9;
-      color: #89A;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .board-nav { font-size: 9.5pt; padding: 6px 4px; border-bottom: 1px solid #B7C5D9; color: #89A; display: flex; justify-content: space-between; align-items: center; }
     .board-nav a { color: #34345C; margin: 0 4px; font-weight: bold; }
     .board-nav a.active { color: #AF0A0F; text-decoration: underline; }
-
-    .author-tag {
-      color: #117743;
-      font-weight: bold;
-      font-size: 9.5pt;
-    }
-
-    /* Шапка сайта */
-    .header {
-      text-align: center;
-      margin: 18px 0 18px 0;
-    }
-    .site-title {
-      font-family: Tahoma, sans-serif;
-      font-size: 26pt;
-      font-weight: bold;
-      color: #AF0A0F;
-      letter-spacing: -1px;
-      margin: 0;
-    }
-
-    hr {
-      border: none;
-      border-top: 1px solid #B7C5D9;
-      margin: 15px 0;
-    }
-
-    /* Тред (карточка) */
-    .thread {
-      margin-bottom: 18px;
-      clear: both;
-    }
-    .file-thumb {
-      float: left;
-      margin: 3px 15px 10px 0;
-      border: 1px solid #B7C5D9;
-      background: #D6DAF0;
-      width: 100px;
-      height: 100px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      color: #34345C;
-      font-size: 11pt;
-      text-align: center;
-    }
+    .author-tag { color: #117743; font-weight: bold; font-size: 9.5pt; }
+    .header { text-align: center; margin: 18px 0; }
+    .site-title { font-family: Tahoma, sans-serif; font-size: 26pt; font-weight: bold; color: #AF0A0F; letter-spacing: -1px; margin: 0; }
+    hr { border: none; border-top: 1px solid #B7C5D9; margin: 15px 0; }
+    .thread { margin-bottom: 18px; clear: both; }
+    .file-thumb { float: left; margin: 3px 15px 10px 0; border: 1px solid #B7C5D9; background: #D6DAF0; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #34345C; font-size: 11pt; text-align: center; }
     .post-header { margin-bottom: 6px; }
-    .subject {
-      color: #0F0C5D;
-      font-weight: bold;
-      font-size: 11pt;
-    }
-    .poster-name {
-      color: #117743;
-      font-weight: bold;
-    }
-    .post-date {
-      color: #555;
-      font-size: 9pt;
-    }
-    .post-num {
-      color: #000;
-      font-size: 9pt;
-    }
-    .post-body {
-      margin: 8px 0 10px 20px;
-      line-height: 1.4;
-      max-width: 750px;
-    }
+    .subject { color: #0F0C5D; font-weight: bold; font-size: 11pt; }
+    .poster-name { color: #117743; font-weight: bold; }
+    .post-num { color: #000; font-size: 9pt; }
+    .post-body { margin: 8px 0 10px 20px; line-height: 1.4; max-width: 750px; }
     .greentext { color: #789922; }
-
-    /* Пост-ответ с кнопкой скачивания */
-    .reply-box {
-      display: inline-block;
-      background-color: #D6DAF0;
-      border: 1px solid #B7C5D9;
-      border-left: none;
-      border-top: none;
-      padding: 6px 12px;
-      margin-left: 20px;
-      margin-top: 4px;
-    }
-    .dl-btn {
-      font-weight: bold;
-      color: #AF0A0F !important;
-      font-size: 10pt;
-    }
-    audio {
-      height: 28px;
-      margin-top: 6px;
-      display: block;
-    }
-
-    .footer {
-      text-align: center;
-      font-size: 8.5pt;
-      color: #666;
-      margin-top: 30px;
-    }
+    .reply-box { display: inline-block; background-color: #D6DAF0; border: 1px solid #B7C5D9; border-left: none; border-top: none; padding: 6px 12px; margin-left: 20px; margin-top: 4px; }
+    .dl-btn { font-weight: bold; color: #AF0A0F !important; font-size: 10pt; }
+    audio { height: 28px; margin-top: 6px; display: block; }
+    .footer { text-align: center; font-size: 8.5pt; color: #666; margin-top: 30px; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
 
-  <!-- Верхняя панель: слева разделы, справа разработчик -->
+<script>
+  const МОИ_ФАЙЛЫ = [
+
+    {
+      название: "Название вашего файла",
+      раздел: "музыка",
+      описание: "Описание файла",
+      файл: "Eminem-Lose Yourself.mp3"
+    }
+
+  ];
+</script>
+
   <div class="board-nav">
     <div>
       [ <a id="nav-all" class="active" onclick="filterBoard('all')">все</a> /
         <a id="nav-games" onclick="filterBoard('games')">игры</a> /
         <a id="nav-music" onclick="filterBoard('music')">музыка</a> ]
     </div>
-    <div class="author-tag">
-      Разработчик: DCI creators
-    </div>
+    <div class="author-tag">Разработчик: DCI creators</div>
   </div>
 
-  <!-- Шапка (только главное название) -->
   <div class="header">
     <h1 class="site-title">DCIsites</h1>
   </div>
 
-  <!-- Список постов -->
-  <div id="feed">
-
-    <!-- Карточка 1: Игра -->
-    <div class="item-block" data-cat="games">
-      <hr>
-      <div class="thread">
-        <div class="file-thumb">ИГРА<br>ROM</div>
-        <div class="post-header">
-          <span class="subject">Super Mario Bros (NES)</span>
-          <span class="poster-name">DCI creators</span>
-          <span class="post-date">28/11/26</span>
-          <span class="post-num">№1001</span>
-        </div>
-        <div class="post-body">
-          <span class="greentext">&gt;Категория: Игры</span><br>
-          Классический платформер для NES.
-        </div>
-        <div class="reply-box">
-          <span class="poster-name">DCI creators</span> <span class="post-num">№1002</span><br>
-          &gt;&gt;1001 [<a class="dl-btn" href="ССЫЛКА_НА_ИГРУ" target="_blank">Скачать</a>]
-        </div>
-      </div>
-    </div>
-
-    <!-- Карточка 2: Музыка -->
-    <div class="item-block" data-cat="music">
-      <hr>
-      <div class="thread">
-        <div class="file-thumb">МУЗЫКА<br>MP3</div>
-        <div class="post-header">
-          <span class="subject">Eminem-Lose Yourself.mp3</span>
-          <span class="poster-name">DCI creators</span>
-          <span class="post-date">28/11/26</span>
-          <span class="post-num">№1003</span>
-        </div>
-        <div class="post-body">
-          <span class="greentext">&gt;Категория: Музыка</span><br>
-          Ретро-сборник в формате MP3.
-        </div>
-        <div class="reply-box">
-          <span class="poster-name">DCI creators</span> <span class="post-num">№1004</span><br>
-          &gt;&gt;1003
-          <audio controls src="ПРЯМАЯ_ССЫЛКА_НА_MP3"></audio>
-          [<a class="dl-btn" href="ССЫЛКА_НА_МУЗЫКУ" target="_blank">Скачать</a>]
-        </div>
-      </div>
-    </div>
-
-  </div>
+  <div id="feed"></div>
 
   <hr>
-
-  <div class="footer">
-    DCIsites — Разработчик: DCI creators
-  </div>
+  <div class="footer">DCIsites — Разработчик: DCI creators</div>
 
   <script>
+    const feed = document.getElementById('feed');
+    let num = 1001;
+
+    МОИ_ФАЙЛЫ.forEach(item => {
+      const isMusic = item.раздел.toLowerCase() === 'музыка';
+      const catCode = isMusic ? 'music' : 'games';
+      const thumb = isMusic ? 'МУЗЫКА<br>MP3' : 'ИГРА<br>ROM';
+      const catName = isMusic ? 'Музыка' : 'Игры';
+      const player = (isMusic || item.файл.toLowerCase().endsWith('.mp3')) ? `<audio controls src="${item.файл}"></audio>` : '';
+      const n1 = num++;
+      const n2 = num++;
+
+      feed.innerHTML += `
+        <div class="item-block" data-cat="${catCode}">
+          <hr>
+          <div class="thread">
+            <div class="file-thumb">${thumb}</div>
+            <div class="post-header">
+              <span class="subject">${item.название}</span>
+              <span class="poster-name">DCI creators</span>
+              <span class="post-num">№${n1}</span>
+            </div>
+            <div class="post-body">
+              <span class="greentext">&gt;Категория: ${catName}</span><br>
+              ${item.описание}
+            </div>
+            <div class="reply-box">
+              <span class="poster-name">DCI creators</span> <span class="post-num">№${n2}</span><br>
+              &gt;&gt;${n1} ${player} [<a class="dl-btn" href="${item.файл}" download target="_blank">Скачать</a>]
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
     function filterBoard(cat) {
       document.querySelectorAll('.board-nav a').forEach(a => a.classList.remove('active'));
       document.getElementById('nav-' + cat).classList.add('active');
       document.querySelectorAll('.item-block').forEach(el => {
-        if (cat === 'all' || el.dataset.cat === cat) {
-          el.classList.remove('hidden');
-        } else {
-          el.classList.add('hidden');
-        }
+        el.classList.toggle('hidden', cat !== 'all' && el.dataset.cat !== cat);
       });
     }
   </script>
 
 </body>
 </html>
+
